@@ -99,8 +99,8 @@ The safest generation process is:
 7. Copy the token-list PNG to
    `../cardvault/pokemon_card_vault/web/wpkn/logo.png` and
    `metadata/token-assets/wpkn/logo.png`.
-8. Copy extension icons to `/Users/giuseppe/pokemon-card-extension/icons/` and
-   shared extension assets to `/Users/giuseppe/pokemon-card-extension/assets/`.
+8. Copy extension icons to `../pokemon-card-extension/icons/` and
+   shared extension assets to `../pokemon-card-extension/assets/`.
 9. Update `../cardvault/pokemon_card_vault/web/bimi.svg`; the Cloudflare BIMI
    DNS record should stay `v=BIMI1; l=https://pokoin.com/bimi.svg;`.
 
