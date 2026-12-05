@@ -50,12 +50,16 @@ peer name, advertised host, P2P port, ops port and state path.
 
 ## Current Oracle node map
 
+Hosts below are documentation-range placeholders that show the port layout. The
+live addresses are the ones published in the manifest at
+`https://pokoin.com/bootstrap-peers.json`.
+
 | Role | Host | P2P port | Ops host port | Status |
 | --- | --- | ---: | ---: | --- |
-| Grandfathered bootstrap | `92.5.153.117` | `43000` | `8080` | bootstrap |
-| Grandfathered bootstrap | `130.162.242.213` | `43001` | `8080` | bootstrap |
-| Vetting peer | `141.147.62.244` | `43000` | `8080` | vetting |
-| Vetting peer | `92.5.23.133` | `43001` | `8081` | vetting |
+| Grandfathered bootstrap | `192.0.2.10` | `43000` | `8080` | bootstrap |
+| Grandfathered bootstrap | `192.0.2.20` | `43001` | `8080` | bootstrap |
+| Vetting peer | `198.51.100.10` | `43000` | `8080` | vetting |
+| Vetting peer | `203.0.113.10` | `43001` | `8081` | vetting |
 
 The two bootstrap nodes are treated as already mature. New candidates must pass
 the 14-day vetting period and then remain regular peers until the 365-day

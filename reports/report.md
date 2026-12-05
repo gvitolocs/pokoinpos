@@ -12,14 +12,14 @@ numbersections: true
 
 # Goal
 
-This report describes the current PokoinPoS implementation: a permissioned, static Proof-of-Stake blockchain node that started from ADNO Exercise 16.2 and was extended into a production-style MVP for Oracle Cloud and Docker deployments.
+This report describes the current PokoinPoS implementation: a permissioned, static Proof-of-Stake blockchain node that started from a static PoS demo and was extended into a production-style MVP for Oracle Cloud and Docker deployments.
 
 The project now covers:
 
 - tree-based blockchain ordering with the longest-chain rule,
 - static Proof-of-Stake block production by slots,
 - deterministic transaction validation and ledger reconstruction,
-- ADNO11-style committed state with configurable finality depth,
+- committed state with configurable finality depth,
 - persistent node state and reconnect behavior,
 - Docker deployment with automatic peer updates,
 - operational APIs, metrics, and production runbooks,
@@ -61,11 +61,11 @@ Blocks form a tree through `ParentHash`. Peers determine total transaction order
 
 The resulting ledger is the deterministic state-machine output for the selected chain.
 
-# ADNO11 Finality Model
+# Committed State and Finality Model
 
 The runtime supports `POKOINPOS_FINALITY_DEPTH`.
 
-With `POKOINPOS_FINALITY_DEPTH=1`, the latest best-chain tip is treated as tentative. The committed ledger is reconstructed from the best chain minus one tip block. This follows the ADNO11 Chapter 14/16 idea that the replicated state machine should apply an agreed total order only after a block is considered committed, not merely observed.
+With `POKOINPOS_FINALITY_DEPTH=1`, the latest best-chain tip is treated as tentative. The committed ledger is reconstructed from the best chain minus one tip block. This follows the idea that the replicated state machine should apply an agreed total order only after a block is considered committed, not merely observed.
 
 Operational APIs expose both:
 

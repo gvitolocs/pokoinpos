@@ -3,13 +3,14 @@ package dissycrypto
 import (
 	"io"
 	"os"
+	"path/filepath"
 	"testing"
 )
 
 func TestAES(t *testing.T) {
 	// Create key for AES encryption.
 	key, _, _, _ := KeyGen(32 * 8) // 32 byte key.
-	filename := "./testfiles/test1.txt"
+	filename := filepath.Join(t.TempDir(), "test1.txt")
 	m := "TOP SECRET: The answer is 42."
 	EncryptToFile(key.Bytes(), []byte(m), filename)
 	m_dec, _ := DecryptFromFile(key.Bytes(), filename)
@@ -22,7 +23,7 @@ func TestAES(t *testing.T) {
 func TestAES_RSA(t *testing.T) {
 	msgFile := "./test_aes_rsa.ciphertext"
 	keyFile := "test_rsa-aes.key"
-	msg := "TOP SECRET: Operation DA1\nSteps shall be executed exactly as stated in the following text.\nStep 1) Write assignment.\n2) Have it approved.\n3) Bask in glory.\nDA1 HQ."
+	msg := "TOP SECRET: Operation Alpha\nSteps shall be executed exactly as stated in the following text.\nStep 1) Write the report.\n2) Have it approved.\n3) Bask in glory.\nOps HQ."
 	// **** SENDER SIDE ****
 	// Create RSA key.
 	{
@@ -81,9 +82,9 @@ func TestAES_RSA(t *testing.T) {
 */
 
 func TestHybrid(t *testing.T) {
-	msgFile := "./testfiles/test2.txt"
-	keyFile := "./testfiles/test2.sk"
-	msg := "TOP SECRET: Operation Handin3\nSteps shall be executed exactly as stated in the following text.\nStep 1) Write assignment.\nStep 2) Await approval.\nStep 3) Bask in glory.\nDA1 Command Centre, HQ."
+	msgFile := filepath.Join(t.TempDir(), "test2.txt")
+	keyFile := filepath.Join(t.TempDir(), "test2.sk")
+	msg := "TOP SECRET: Operation Beta\nSteps shall be executed exactly as stated in the following text.\nStep 1) Write the report.\nStep 2) Await approval.\nStep 3) Bask in glory.\nNode Command, HQ."
 	// Create RSA key.
 	n, e, d, _ := KeyGen(1024) // Technically generated at receiver, and (n, e) is sent to sender.
 	// **** SENDER SIDE ****

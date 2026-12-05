@@ -129,6 +129,12 @@ python3 deploy/scripts/bootstrap-rotate.py \
   --output deploy/bootstrap/bootstrap-peers.json
 ```
 
+`candidates.json` and `uptime-history.json` are local operator state and are not
+committed, so both scripts start from an empty list when a file is missing.
+The `deploy/bootstrap/bootstrap-peers.json` copy in this repository is only the
+last generated snapshot; the live bootstrap list is the one published at the
+manifest URL below.
+
 Then copy the generated manifest into the web app static folder before deploying
 the site:
 

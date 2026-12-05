@@ -25,7 +25,7 @@ database env files because both projects operate Oracle services. Keep
 `deploy/env/*.env`, `.env.local`, and `keys/` local-only and gitignored, never
 print their contents, and manually synchronize copies when rotating Oracle
 credentials. CardVault's copy lives under
-`/Users/giuseppe/cardvault/pokemon_card_vault/` on this machine.
+`../cardvault/pokemon_card_vault/` relative to this repository checkout.
 
 Primary:
 
@@ -147,7 +147,7 @@ Production Vercel must have:
 The peer2/peer1 setup checklist lives in CardVault:
 
 ```bash
-open /Users/giuseppe/cardvault/pokemon_card_vault/workflows/oracle-marketplace-postgres-workflow.md
+open ../cardvault/pokemon_card_vault/workflows/oracle-marketplace-postgres-workflow.md
 ```
 
 ## Manual Failover

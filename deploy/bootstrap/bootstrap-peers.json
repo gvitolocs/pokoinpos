@@ -1,12 +1,12 @@
 {
   "bootstrap": {
     "defaultJoinPeer": {
-      "host": "92.5.153.117",
+      "host": "192.0.2.10",
       "port": 43000
     },
     "fallbackPeers": [
-      "92.5.153.117:43000",
-      "130.162.242.213:43001"
+      "192.0.2.10:43000",
+      "192.0.2.20:43001"
     ]
   },
   "candidates": [
@@ -14,7 +14,7 @@
       "ageDays": 365,
       "externalObservers": 4,
       "grandfathered": true,
-      "host": "92.5.153.117",
+      "host": "192.0.2.10",
       "id": "oracle-seed-1",
       "label": "pokoinpos-vm",
       "port": 43000,
@@ -27,7 +27,7 @@
       "ageDays": 365,
       "externalObservers": 4,
       "grandfathered": true,
-      "host": "130.162.242.213",
+      "host": "192.0.2.20",
       "id": "oracle-seed-2",
       "label": "pokoin-vm2",
       "port": 43001,
@@ -40,7 +40,7 @@
       "ageDays": 0,
       "externalObservers": 4,
       "grandfathered": false,
-      "host": "141.147.62.244",
+      "host": "198.51.100.10",
       "id": "oracle-peer-3",
       "label": "pokoin-vm3",
       "port": 43000,
@@ -53,7 +53,7 @@
       "ageDays": 0,
       "externalObservers": 4,
       "grandfathered": false,
-      "host": "92.5.23.133",
+      "host": "203.0.113.10",
       "id": "oracle-peer-4",
       "label": "pokoin-vm4",
       "port": 43001,
@@ -68,8 +68,8 @@
     "networkId": "26062026"
   },
   "fallbackPeers": [
-    "92.5.153.117:43000",
-    "130.162.242.213:43001"
+    "192.0.2.10:43000",
+    "192.0.2.20:43001"
   ],
   "generatedAt": "2026-05-16T21:25:54Z",
   "network": {
@@ -82,7 +82,7 @@
       "ageDays": 365,
       "externalObservers": 4,
       "grandfathered": true,
-      "host": "92.5.153.117",
+      "host": "192.0.2.10",
       "id": "oracle-seed-1",
       "label": "pokoinpos-vm",
       "port": 43000,
@@ -95,7 +95,7 @@
       "ageDays": 365,
       "externalObservers": 4,
       "grandfathered": true,
-      "host": "130.162.242.213",
+      "host": "192.0.2.20",
       "id": "oracle-seed-2",
       "label": "pokoin-vm2",
       "port": 43001,

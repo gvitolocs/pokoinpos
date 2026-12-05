@@ -246,10 +246,11 @@ curl https://pokoin.com/api/crypto-pkn-purchase/status \
 
 ## Crypto-To-PKN Environment
 
-Required or recommended CardVault env vars:
+Required or recommended CardVault env vars. The settlement addresses are named in
+the operator's own deployment configuration, so they appear here as placeholders:
 
 ```text
-CRYPTO_PKN_SETTLEMENT_ADDRESS=0x74466c3a204429B22CE8558F3F18f3C59F67fCB3
+CRYPTO_PKN_SETTLEMENT_ADDRESS=<evm-settlement-address>
 CRYPTO_PKN_USDT_PRICE=0.005
 CRYPTO_PKN_FEE_BPS=100
 CRYPTO_PKN_SELL_ENABLED=true
@@ -265,7 +266,7 @@ DAI_BNB_CONTRACT_ADDRESS=0x1af3f329e8be154074d8769d1ffa4ee058b1dbc3
 LINK_ETH_CONTRACT_ADDRESS=0x514910771af9ca656af840dff83e8264ecf986ca
 UNI_ETH_CONTRACT_ADDRESS=0x1f9840a85d5af5bf1d1762f925bdaddc4201f984
 CAKE_BNB_CONTRACT_ADDRESS=0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82
-BITCOIN_SETTLEMENT_ADDRESS=bc1q253wlm72m9s346y0jj4pcjey9xyn5wz9yxp8uf
+BITCOIN_SETTLEMENT_ADDRESS=<btc-settlement-address>
 BITCOIN_PAYOUT_ADDRESS=
 BITCOIN_PAYOUT_PRIVATE_KEY_WIF=
 BITCOIN_NETWORK=mainnet

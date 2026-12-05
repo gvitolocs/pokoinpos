@@ -189,7 +189,7 @@ func (l *Ledger) Transaction(t *SignedTransaction) bool {
 			}
 		}
 	}
-	// Exercise 16.2: reject overdrafts (no negative balances).
+	// Reject overdrafts (no negative balances).
 	if l.Accounts[t.From] < t.Amount {
 		return false
 	}

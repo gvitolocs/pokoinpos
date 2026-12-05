@@ -12,6 +12,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Reject committed key and scratch files
+        run: |
+          set -euo pipefail
+          matches="$(git ls-files | grep -E '(\.sk|\.pem|\.key)$|^deploy/env/.*\.env$|^todotomorrow$' || true)"
+          if [ -n "$matches" ]; then
+            echo "These tracked paths must stay local only:"
+            echo "$matches"
+            exit 1
+          fi
+
       - name: Setup Go
         uses: actions/setup-go@v5
         with:

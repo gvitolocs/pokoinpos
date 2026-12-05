@@ -105,11 +105,11 @@ func TestLoadNodeConfigUsesManifestDefaults(t *testing.T) {
 			},
 			"bootstrap": {
 				"fallbackPeers": [
-					"92.5.153.117:43000",
-					"130.162.242.213:43001"
+					"192.0.2.10:43000",
+					"192.0.2.20:43001"
 				],
 				"defaultJoinPeer": {
-					"host": "92.5.153.117",
+					"host": "192.0.2.10",
 					"port": 43000
 				}
 			}
@@ -125,7 +125,7 @@ func TestLoadNodeConfigUsesManifestDefaults(t *testing.T) {
 	if err != nil {
 		t.Fatalf("manifest defaults should produce valid config: %v", err)
 	}
-	if cfg.JoinHost != "92.5.153.117" || cfg.JoinPort != 43000 {
+	if cfg.JoinHost != "192.0.2.10" || cfg.JoinPort != 43000 {
 		t.Fatalf("unexpected join default: %s:%d", cfg.JoinHost, cfg.JoinPort)
 	}
 	if len(cfg.BootstrapPeers) != 2 {

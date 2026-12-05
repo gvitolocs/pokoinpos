@@ -1,11 +1,12 @@
 package dissycrypto
 
 import (
+	"path/filepath"
 	"testing"
 )
 
 func TestGenerate(t *testing.T) {
-	TEST_WALLET_KEY_FILENAME := "./testfiles/walletkey-test1.sk"
+	TEST_WALLET_KEY_FILENAME := filepath.Join(t.TempDir(), "walletkey-test1.sk")
 	password := "verygoodpassword(TM)"
 	pk := Generate(TEST_WALLET_KEY_FILENAME, password)
 	pkBytes := []byte(pk)
@@ -18,7 +19,7 @@ func TestGenerate(t *testing.T) {
 }
 
 func TestGenerateAndSign(t *testing.T) {
-	TEST_WALLET_KEY_FILENAME := "./testfiles/walletkey-test2.sk"
+	TEST_WALLET_KEY_FILENAME := filepath.Join(t.TempDir(), "walletkey-test2.sk")
 	CORRECT_PASSWORD := "verygoodpassword(TM)"
 	pk := Generate(TEST_WALLET_KEY_FILENAME, CORRECT_PASSWORD)
 
