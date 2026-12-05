@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
 import argparse
 import json
+import os
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+
+def default_output_path():
+    env = os.environ.get("POKOINPOS_BOOTSTRAP_OUT")
+    if env:
+        return Path(env).expanduser()
+    return Path.home() / ".local" / "state" / "pokoinpos" / "bootstrap-peers.json"
 
 
 def parse_time(value):
@@ -98,7 +106,7 @@ def main():
     parser = argparse.ArgumentParser(description="Generate Pokoin bootstrap peer manifest.")
     parser.add_argument("--candidates", default="deploy/bootstrap/candidates.json")
     parser.add_argument("--history", default="deploy/bootstrap/uptime-history.json")
-    parser.add_argument("--output", default="deploy/bootstrap/bootstrap-peers.json")
+    parser.add_argument("--output", default=str(default_output_path()))
     args = parser.parse_args()
 
     candidates = load_json(Path(args.candidates), {"policy": {}, "candidates": []})

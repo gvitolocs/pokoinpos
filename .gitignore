@@ -33,3 +33,4 @@ deploy/scripts/__pycache__/
 # bootstrap operator state (read and written by deploy/scripts/bootstrap-*.py)
 deploy/bootstrap/candidates.json
 deploy/bootstrap/uptime-history.json
+deploy/bootstrap/bootstrap-peers.json
