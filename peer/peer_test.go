@@ -32,12 +32,12 @@ func TestSetAdvertiseHostMakesPeerIDHashed(t *testing.T) {
 	peer.conns[peer.id] = nil
 	peer.recordPeerValidator(peer.id, "validator")
 
-	peer.SetAdvertiseHost("141.147.62.244")
+	peer.SetAdvertiseHost("198.51.100.10")
 
 	if !strings.HasPrefix(peer.id, "peer-") {
 		t.Fatalf("peer id should be hashed: got %q", peer.id)
 	}
-	if strings.Contains(peer.id, "141.147.62.244") || strings.Contains(peer.id, "43000") {
+	if strings.Contains(peer.id, "198.51.100.10") || strings.Contains(peer.id, "43000") {
 		t.Fatalf("peer id should not expose host or port: got %q", peer.id)
 	}
 	if !peer.hasConnection(peer.id) {
@@ -49,8 +49,8 @@ func TestSetAdvertiseHostMakesPeerIDHashed(t *testing.T) {
 }
 
 func TestPeerIDKeepsSamePortOnDifferentHostsUnique(t *testing.T) {
-	id1 := peerID("92.5.153.117", 43000)
-	id2 := peerID("141.147.62.244", 43000)
+	id1 := peerID("192.0.2.10", 43000)
+	id2 := peerID("198.51.100.10", 43000)
 	if id1 == id2 {
 		t.Fatalf("same port on different hosts must not collide: %q", id1)
 	}
@@ -58,8 +58,8 @@ func TestPeerIDKeepsSamePortOnDifferentHostsUnique(t *testing.T) {
 
 func TestUniquePeerAddressesKeepsSamePortOnDifferentHosts(t *testing.T) {
 	addresses := uniquePeerAddresses([]PeerAddress{
-		{ID: peerID("92.5.153.117", 43000), Host: "92.5.153.117", Port: 43000},
-		{ID: peerID("141.147.62.244", 43000), Host: "141.147.62.244", Port: 43000},
+		{ID: peerID("192.0.2.10", 43000), Host: "192.0.2.10", Port: 43000},
+		{ID: peerID("198.51.100.10", 43000), Host: "198.51.100.10", Port: 43000},
 	})
 
 	if len(addresses) != 2 {
@@ -69,8 +69,8 @@ func TestUniquePeerAddressesKeepsSamePortOnDifferentHosts(t *testing.T) {
 
 func TestBootstrapStatusesUseHashedPeerIDs(t *testing.T) {
 	addresses := bootstrapStatusesToAddresses([]BootstrapPeerStatus{
-		{ID: "oracle-seed-1", Host: "92.5.153.117", Port: 43000},
-		{ID: "oracle-peer-3", Host: "141.147.62.244", Port: 43000},
+		{ID: "oracle-seed-1", Host: "192.0.2.10", Port: 43000},
+		{ID: "oracle-peer-3", Host: "198.51.100.10", Port: 43000},
 	})
 
 	if len(addresses) != 2 {
