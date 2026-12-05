@@ -19,6 +19,8 @@ deploy/env/*.env
 !deploy/env/*.env.example
 ssh-key*.key
 ssh-key*.pub
+*.sk
+peer/dissycrypto/testfiles/
 *firebase-adminsdk*.json
 .pokoinpos-state/
 .pokoinpos-peer*-state/
@@ -27,3 +29,7 @@ ssh-key*.pub
 .wrangler/
 __pycache__/
 deploy/scripts/__pycache__/
+
+# bootstrap operator state (read and written by deploy/scripts/bootstrap-*.py)
+deploy/bootstrap/candidates.json
+deploy/bootstrap/uptime-history.json
