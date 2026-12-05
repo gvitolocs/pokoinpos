@@ -48,7 +48,7 @@ type Peer struct {
 	floodingLock sync.Mutex
 	// Ledger and transaction.
 	ledger *account.Ledger
-	// Blockchain state for Exercise 16.2 (PoS total-order).
+	// Blockchain state (PoS total-order).
 	blockchain *account.Blockchain
 	genesis    *account.GenesisMetaData
 	miner      *account.Account
@@ -180,7 +180,7 @@ func (p *Peer) rekeyLocked(oldID string, newID string) {
 	}
 }
 
-// ConfigurePoS initializes blockchain state for Exercise 16.2.
+// ConfigurePoS initializes blockchain state.
 // All peers must receive the same genesis metadata.
 func (p *Peer) ConfigurePoS(genesis *account.GenesisMetaData, miner *account.Account) {
 	p.genesis = genesis
@@ -348,7 +348,7 @@ func (p *Peer) OnMessage(from string, msg *Message) {
 	p.addReceivedFloodMessage(msg)
 	p.FloodNetwork(msg)
 	// Keep received-channel traffic only for message types used by legacy tests.
-	// Join/connect chatter can otherwise fill the channel and stall decode goroutines in the handin demo.
+	// Join/connect chatter can otherwise fill the channel and stall decode goroutines in the demo.
 	if msg.Type == helpers.TRANSACTION_MESSAGE_TYPE || msg.Type == "Test-flood-message" {
 		p.received <- *msg
 	}
@@ -894,7 +894,7 @@ func (p *Peer) readMessage(reader *bufio.Reader) (*Message, error) {
 	return &msg, nil
 }
 
-// FloodMessage sends a message to all peers (with dedup). Same as FloodNetwork; name from exercise.
+// FloodMessage sends a message to all peers (with dedup). Same as FloodNetwork.
 func (p *Peer) FloodMessage(msg *Message) {
 	p.FloodNetwork(msg)
 }
@@ -1075,7 +1075,7 @@ func (p *Peer) optimisticLotteryHardness() int {
 	return 1
 }
 
-// ApplyBlock force-applies a block locally (used by the handin demo for deterministic convergence).
+// ApplyBlock force-applies a block locally (used by the demo for deterministic convergence).
 func (p *Peer) ApplyBlock(block *account.Block) bool {
 	if p.blockchain == nil {
 		return false
@@ -1322,7 +1322,7 @@ func (p *Peer) handleTransaction(msg *Message) bool {
 
 func (p *Peer) logf(format string, a ...any) {
 	if !p.verbose {
-		// Default path in hand-in runs: keep output minimal and readable.
+		// Default path in demo runs: keep output minimal and readable.
 		return
 	}
 	p.output <- fmt.Sprintf(format, a...)

@@ -1,4 +1,4 @@
-// handin.go — Demo for Exercise 4.6 (Hand-in 2): simple P2P ledger.
+// handin.go — Demo: simple P2P ledger with proof-of-stake block production.
 package main
 
 import (
@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-// main is the entry point for the hand-in demo (traccia: "program handin.go").
+// main is the entry point for the demo run (program handin.go).
 // Run: go run .
 func main() {
 	cfg, err := LoadNodeConfigFromEnv()
@@ -28,12 +28,12 @@ func main() {
 
 // runHandin starts peers, floods transactions, and checks ledger convergence.
 func runHandin() {
-	fmt.Println("Starting Exercise 16.2 demo.")
+	fmt.Println("Starting PoS demo.")
 	const numPeers = 10
 	const slotLength = 1 * time.Second
 	const numSlots = 30
 
-	// Create the 10 staking accounts requested by 16.2.
+	// Create the 10 staking accounts for the demo.
 	stakeAccounts := make([]*account.Account, 0, numPeers)
 	for i := 0; i < numPeers; i++ {
 		acc, _ := account.NewAccount()
@@ -163,7 +163,7 @@ func runHandin() {
 		}
 	}
 
-	// 7) Throughput metric requested by 16.2.
+	// 7) Throughput metric for the demo.
 	tps := float64(len(peers[0].ledger.TxHistory)) / elapsed.Seconds()
 	fmt.Printf("Mined blocks: %d in %s\n", minedBlocks, elapsed.Round(time.Millisecond))
 	fmt.Printf("Throughput (valid tx/s on best chain): %.3f\n", tps)

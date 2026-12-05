@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"math/big"
 	"os"
+	"path/filepath"
 )
 
 const WALLET_KEY_SIZE = 2048 / 8 // Key size in bytes.
@@ -69,15 +70,15 @@ func VerifySignature(msg, signature []byte, pk string) bool {
 }
 
 func hashPassword(password string) ([]byte, error) {
-	salt := []byte("salt") // We do not use different salts in this exercise.
+	salt := []byte("salt") // We do not use different salts in this demo.
 	return pbkdf2.Key(sha512.New, password, salt, PASSWORD_HASH_ITERATION_COUNT, HASH_SIZE)
 }
 
 func main() {
 	password := "verygoodpassword(TM)"
-	filename := "./testfiles/walletkey.sk"
+	filename := filepath.Join(os.TempDir(), "pokoinpos-walletkey-demo.sk")
 	fmt.Printf("Starting Wallet Demo.\nPassword: %s\nStorage location of secret key: %s\n", password, filename)
-	msg := []byte("An authentic message sent by DA1 Command HQ.")
+	msg := []byte("An authentic message sent by the node operator.")
 	pk := Generate(filename, password)
 	sign, err := Sign(filename, password, msg)
 	if err != nil {

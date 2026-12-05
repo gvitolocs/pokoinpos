@@ -1,7 +1,7 @@
 # PokoinPoS
 
 PokoinPoS is the native Proof-of-Stake chain used by the Pokoin/CardVault ecosystem.
-It started as an ADNO static PoS exercise and has been extended into a production-style node with public RPC, health endpoints, Docker deployment, peer auto-updates, and wallet compatibility.
+It started as a static PoS demo and has been extended into a production-style node with public RPC, health endpoints, Docker deployment, peer auto-updates, and wallet compatibility.
 
 ## Current Network Surface
 
@@ -59,9 +59,9 @@ Core behavior includes:
 - throughput measurement,
 - rollback observation.
 
-## Academic Origin
+## Design Origin
 
-Following the original exercise specification, the implementation uses:
+Following the original specification, the implementation uses:
 
 - a genesis configuration with **10 initial accounts**, each with **1,000,000 PKN**,
 - fixed `Hardness` and `Seed` for deterministic lottery checks,
@@ -108,7 +108,7 @@ During implementation and debugging, the main issues addressed were:
 - Longest-path and metadata traversal bugs in partially implemented blockchain code.
 - Consistency issues between demo behavior and test expectations.
 
-The final result is stable for `go test ./...` and for the handin demo run.
+The final result is stable for `go test ./...` and for the demo run.
 
 ## Run the demo
 
@@ -134,7 +134,7 @@ go test ./...
 
 ## Run production-style node mode (single validator)
 
-By default, `go run .` runs the hand-in demo.  
+By default, `go run .` runs the demo.  
 Set `POKOINPOS_RUN_MODE=node` to run long-lived node mode with ops endpoints.
 
 ```bash
@@ -162,7 +162,7 @@ See `docs/wallet-compatibility.md` for MetaMask custom network setup.
 See `docs/public-network.md` for public RPC, explorer, and chain registry metadata.
 
 With `POKOINPOS_FINALITY_DEPTH=1`, state-machine execution is based on finalized blocks
-(best chain minus one tentative tip), aligning total-order application with ADNO11 Chapter 14/16 style.
+(best chain minus one tentative tip), aligning total-order application with the committed-state model.
 
 ## One-command Docker deployment for future peers
 
