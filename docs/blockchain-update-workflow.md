@@ -125,8 +125,7 @@ python3 deploy/scripts/bootstrap-monitor.py \
 
 python3 deploy/scripts/bootstrap-rotate.py \
   --candidates deploy/bootstrap/candidates.json \
-  --history deploy/bootstrap/uptime-history.json \
-  --output "$POKOINPOS_BOOTSTRAP_OUT"
+  --history deploy/bootstrap/uptime-history.json
 ```
 
 `candidates.json` and `uptime-history.json` are local operator state and are not
